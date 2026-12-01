@@ -18,7 +18,7 @@ let matching = [];
 
 const searchText = new Map(models.map(model => {
   const variants = model.variants.map(entry => entry.label);
-  const synonym = model.character === "Dino" ? "dinosaur" : "";
+  const synonym = { Dino: "dinosaur", Rabbit: "bunny", "Little Bunny": "rabbit" }[model.character] || "";
   return [model.id, [
     nameOf(model), codeOf(model), descriptorOf(model), familyOf(model),
     model.capacity ? model.capacity + "ml" : "", synonym, ...model.sourceNames, ...variants
@@ -139,6 +139,7 @@ carousel.addEventListener("pointerup", event => {
 carousel.addEventListener("pointercancel", () => { swipe = null; });
 
 const savedCatalog = history.state?.catalog;
+query.value = new URLSearchParams(location.search).get("q") || "";
 if (savedCatalog) {
   selectedFilter = savedCatalog.filter;
   query.value = savedCatalog.query;

@@ -18,7 +18,7 @@
   "html_entries": 2,
   "catalog_entries": 179,
   "referenced_product_images": 208,
-  "bundled_assets": 219,
+  "bundled_assets": 220,
   "external_runtime_origins": [],
   "checks": [
     "homepage and brand title",
@@ -36,5 +36,26 @@
     "Inquiry is generated for download or copy in the browser.",
     "Reviews are illustrative."
   ],
-  "environment": "Local HTTP"
+  "environment": "Local HTTP",
+  "spring_campaign": {
+    "status": "passed",
+    "checked_at": "2026-12-01T02:36:46.347553+00:00",
+    "viewports_css_px": [
+      320,
+      390,
+      640,
+      768,
+      1122,
+      1440,
+      1920
+    ],
+    "slides": 4,
+    "catalog_matches": 3,
+    "checks": [
+      "Responsive crop keeps both bottles visible",
+      "Hero height remains stable",
+      "Keyboard, touch swipe, autoplay and slide ordering",
+      "Discover Now opens the filtered catalog and a rabbit bottle detail"
+    ]
+  }
 }

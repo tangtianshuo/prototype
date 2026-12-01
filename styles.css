@@ -120,13 +120,19 @@ svg { display: block; flex: none; }
   align-items: center; gap: clamp(1.55rem, 5vw, 5.75rem);
   margin-top: clamp(1.3rem, 2.4vw, 2.6rem);
 }
-.hero-copy { min-width: 0; padding-block: .65rem; }
+.hero-copy { display: grid; min-width: 0; padding-block: .65rem; }
+.hero-copy-panel { grid-area: 1 / 1; align-self: center; min-width: 0; }
+.hero-copy-panel[inert] { visibility: hidden; }
 .hero h1 {
   font-size: clamp(3.8rem, 6.52vw, 6rem);
   letter-spacing: -.04em; line-height: .99; text-wrap: balance;
 }
 .hero h1 span { display: block; }
 .hero h1 span:last-child { color: var(--accent); }
+.hero-copy-spring { --spring: #703e6b; --spring-hover: #573053; }
+.hero-copy-spring h1 span, .hero .hero-copy-spring h1 span:last-child { color: var(--spring); }
+.hero-copy-spring .button { background: var(--spring); border-color: var(--spring); }
+.hero-copy-spring .button:hover { background: var(--spring-hover); border-color: var(--spring-hover); }
 .hero-description { max-width: 38ch; margin-top: 1.3rem; color: var(--muted); }
 .hero-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.3rem; margin-top: 1.55rem;
@@ -145,6 +151,7 @@ svg { display: block; flex: none; }
 .hero-slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition-delay: 0s; }
 .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-slide-studio img { object-position: 65% center; }
+.hero-slide-spring img { object-position: 83% center; }
 .hero-slide-life img { object-position: 57% center; }
 .hero-label, .story-caption {
   position: absolute; inset: auto auto .9rem .9rem;
@@ -509,6 +516,8 @@ dialog::backdrop { background: #252a226b; }
   .hero-actions .button { min-height: 2.85rem; }
   .hero-slides { aspect-ratio: 1.27; }
   .hero-controls { justify-self: start; }
+  .hero-dot { width: clamp(1.75rem, 10vw, 2.55rem); }
+  .hero-slide-spring img { object-position: 85% center; }
   .hero-label, .story-caption { font-size: .73rem; inset: auto auto .58rem .58rem; }
   .benefits { grid-template-columns: 1fr; padding-block: 0; margin-top: .65rem; }
   .benefit { padding: .57rem .18rem; }

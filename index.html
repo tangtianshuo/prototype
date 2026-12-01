@@ -41,14 +41,23 @@
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title"><span>Cold coffee?</span> <span>Wet bag?</span></h1>
-        <p class="hero-description">Insulated bottles that keep your drink at the right temperature and your bag dry on the way.</p>
-        <div class="hero-actions">
-          <a class="button" href="#collection">Explore the bottles</a>
-          <a class="text-link" href="product.html?id=450-zdbd-1004">View the Dino Bottle</a>
+        <div class="hero-copy-panel" id="hero-copy-studio">
+          <h1 id="hero-title"><span>Cold coffee?</span> <span>Wet bag?</span></h1>
+          <p class="hero-description">Insulated bottles that keep your drink at the right temperature and your bag dry on the way.</p>
+          <div class="hero-actions">
+            <a class="button" href="#collection">Explore the bottles</a>
+            <a class="text-link" href="product.html?id=450-zdbd-1004">View the Dino Bottle</a>
+          </div>
+        </div>
+        <div class="hero-copy-panel hero-copy-spring" id="hero-copy-spring" inert>
+          <h1 id="hero-title-spring"><span>Spring</span> <span>Favorites</span></h1>
+          <p class="hero-description">Bring joy to every sip with playful bunny bottles.</p>
+          <div class="hero-actions">
+            <a class="button" href="?q=bunny#collection" aria-label="Discover now: bunny bottles">Discover Now</a>
+          </div>
         </div>
       </div>
-      <div class="hero-gallery" role="region" aria-roledescription="carousel" aria-label="Featured Dino Bottle photos">
+      <div class="hero-gallery" role="region" aria-roledescription="carousel" aria-label="Featured drinkware">
         <div class="hero-controls" role="group" aria-label="Slideshow controls" hidden>
           <button class="icon-button" type="button" id="hero-playback" aria-label="Pause slideshow">
             <svg width="18" height="18" aria-hidden="true">
@@ -59,25 +68,31 @@
           <button class="icon-button" type="button" id="hero-prev" aria-label="Previous photo" aria-controls="hero-slides"><svg width="20" height="20" aria-hidden="true"><use href="#icon-prev"/></svg></button>
           <div class="hero-dots" role="group" aria-label="Choose a photo">
             <button class="hero-dot" type="button" aria-label="Show studio photo" aria-controls="hero-slides" aria-current="true"></button>
+            <button class="hero-dot" type="button" aria-label="Show Spring Favorites" aria-controls="hero-slides"></button>
             <button class="hero-dot" type="button" aria-label="Show lifestyle photo" aria-controls="hero-slides"></button>
             <button class="hero-dot" type="button" aria-label="Show bottle detail photo" aria-controls="hero-slides"></button>
           </div>
           <button class="icon-button" type="button" id="hero-next" aria-label="Next photo" aria-controls="hero-slides"><svg width="20" height="20" aria-hidden="true"><use href="#icon-next"/></svg></button>
         </div>
         <div class="hero-slides" id="hero-slides">
-          <figure class="hero-slide hero-slide-studio is-active" role="group" aria-roledescription="slide" aria-label="1 of 3, Studio photo">
+          <figure class="hero-slide hero-slide-studio is-active" role="group" aria-roledescription="slide" aria-label="1 of 4, Studio photo">
             <picture>
               <img src="assets/hero.webp" alt="Sage green insulated bottle with a dinosaur cap on a cream studio backdrop" width="1672" height="941" fetchpriority="high">
             </picture>
             <figcaption class="hero-label"><span class="swatch" aria-hidden="true"></span><span><span class="hero-label-name">Dino Bottle · </span>Sage concept</span></figcaption>
           </figure>
-          <figure class="hero-slide hero-slide-life" role="group" aria-roledescription="slide" aria-label="2 of 3, Lifestyle photo" aria-hidden="true">
+          <figure class="hero-slide hero-slide-spring" data-copy="hero-copy-spring" role="group" aria-roledescription="slide" aria-label="2 of 4, Spring Favorites" aria-hidden="true">
+            <picture>
+              <img src="assets/hero-spring-favorites.webp" alt="Lavender and cream bunny bottles surrounded by spring blossoms" width="2172" height="724" decoding="async">
+            </picture>
+          </figure>
+          <figure class="hero-slide hero-slide-life" role="group" aria-roledescription="slide" aria-label="3 of 4, Lifestyle photo" aria-hidden="true">
             <picture>
               <img src="assets/lifestyle.webp" alt="Sage Dino Bottle on an oak bench beside a linen tote at a woodland cabin" width="1448" height="1086" decoding="async">
             </picture>
             <figcaption class="hero-label">Everyday carry</figcaption>
           </figure>
-          <figure class="hero-slide hero-slide-detail" role="group" aria-roledescription="slide" aria-label="3 of 3, Bottle detail photo" aria-hidden="true">
+          <figure class="hero-slide hero-slide-detail" role="group" aria-roledescription="slide" aria-label="4 of 4, Bottle detail photo" aria-hidden="true">
             <picture>
               <img src="assets/bottle.webp" alt="Close studio view of the matte sage Dino Bottle and its sculpted dinosaur cap" width="1120" height="1120" decoding="async">
             </picture>

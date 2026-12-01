@@ -8,6 +8,7 @@ function initHeroCarousel(hero) {
   const dots = [...controls.querySelectorAll(".hero-dot")];
   const playback = controls.querySelector("#hero-playback");
   const announcement = gallery.querySelector("#hero-announcement");
+  const copyPanels = [...hero.querySelectorAll(".hero-copy-panel")];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const interval = 6000;
 
@@ -39,7 +40,14 @@ function initHeroCarousel(hero) {
         dots[i].removeAttribute("aria-current");
       }
     }
-    if (announce) announcement.textContent = slides[current].getAttribute("aria-label");
+    const slide = slides[current];
+    const copyId = slide.dataset.copy || "hero-copy-studio";
+    for (const panel of copyPanels) {
+      const active = panel.id === copyId;
+      panel.inert = !active;
+      if (active) hero.setAttribute("aria-labelledby", panel.querySelector("h1").id);
+    }
+    if (announce) announcement.textContent = slide.getAttribute("aria-label");
     schedule();
   }
 
