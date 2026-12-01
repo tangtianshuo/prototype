@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-01T01:57:34.009Z",
+  "viewports": [
+    [
+      1440,
+      950
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      800
+    ]
+  ],
+  "html_entries": 2,
+  "catalog_entries": 179,
+  "referenced_product_images": 208,
+  "bundled_assets": 219,
+  "external_runtime_origins": [],
+  "checks": [
+    "homepage and brand title",
+    "image and font loading",
+    "responsive layout",
+    "mobile navigation",
+    "homepage carousel",
+    "catalog pagination, search and filters",
+    "product URL and gallery",
+    "variant and quantity selection",
+    "cart persistence and inquiry download",
+    "review carousel and FAQ"
+  ],
+  "limitations": [
+    "Inquiry is generated for download or copy in the browser.",
+    "Reviews are illustrative."
+  ],
+  "environment": "Local HTTP"
+}

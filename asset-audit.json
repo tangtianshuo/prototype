@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "html_files": 2,
+  "css_files": 1,
+  "unique_local_targets": 17,
+  "missing": [],
+  "outside_root": [],
+  "ok": true,
+  "scope": "Static HTML/CSS only; runtime JS requests and visual fidelity need browser checks."
+}

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Explore poenyhome’s insulated bottles, tumblers and everyday drinkware. Compare models and build your quote request.">
+  <title>poenyhome — Insulated Bottles &amp; Tumblers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2331392c'/%3E%3Cpath d='M7 21V8m0 5a5 5 0 1 1 10 0 5 5 0 0 1-10 0' transform='translate%284 2%29' fill='none' stroke='%23e5e9dc' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="site-components.js" defer></script>
+  <script src="storefront.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="hero-carousel.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="header-wrap">
+    <header class="site-header shell">
+      <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false">
+        <svg width="23" height="23" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <a class="brand" href="#top" aria-label="poenyhome home">
+        <svg aria-hidden="true"><use href="#icon-logo"/></svg>poenyhome
+      </a>
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#collection">Collection</a>
+        <a href="#design">Design</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <button type="button" class="bag-toggle" aria-label="Open inquiry cart, 0 items" aria-haspopup="dialog" aria-controls="inquiry-cart" data-open-cart>
+        <svg width="22" height="22" aria-hidden="true"><use href="#icon-bag"/></svg>
+        <span class="bag-word" aria-hidden="true">Inquiry</span>
+        <span class="bag-count" aria-hidden="true">0</span>
+      </button>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span>Cold coffee?</span> <span>Wet bag?</span></h1>
+        <p class="hero-description">Insulated bottles that keep your drink at the right temperature and your bag dry on the way.</p>
+        <div class="hero-actions">
+          <a class="button" href="#collection">Explore the bottles</a>
+          <a class="text-link" href="product.html?id=450-zdbd-1004">View the Dino Bottle</a>
+        </div>
+      </div>
+      <div class="hero-gallery" role="region" aria-roledescription="carousel" aria-label="Featured Dino Bottle photos">
+        <div class="hero-controls" role="group" aria-label="Slideshow controls" hidden>
+          <button class="icon-button" type="button" id="hero-playback" aria-label="Pause slideshow">
+            <svg width="18" height="18" aria-hidden="true">
+              <path class="hero-pause-icon" d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="hero-play-icon" d="m9 5 11 7-11 7z" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" id="hero-prev" aria-label="Previous photo" aria-controls="hero-slides"><svg width="20" height="20" aria-hidden="true"><use href="#icon-prev"/></svg></button>
+          <div class="hero-dots" role="group" aria-label="Choose a photo">
+            <button class="hero-dot" type="button" aria-label="Show studio photo" aria-controls="hero-slides" aria-current="true"></button>
+            <button class="hero-dot" type="button" aria-label="Show lifestyle photo" aria-controls="hero-slides"></button>
+            <button class="hero-dot" type="button" aria-label="Show bottle detail photo" aria-controls="hero-slides"></button>
+          </div>
+          <button class="icon-button" type="button" id="hero-next" aria-label="Next photo" aria-controls="hero-slides"><svg width="20" height="20" aria-hidden="true"><use href="#icon-next"/></svg></button>
+        </div>
+        <div class="hero-slides" id="hero-slides">
+          <figure class="hero-slide hero-slide-studio is-active" role="group" aria-roledescription="slide" aria-label="1 of 3, Studio photo">
+            <picture>
+              <img src="assets/hero.webp" alt="Sage green insulated bottle with a dinosaur cap on a cream studio backdrop" width="1672" height="941" fetchpriority="high">
+            </picture>
+            <figcaption class="hero-label"><span class="swatch" aria-hidden="true"></span><span><span class="hero-label-name">Dino Bottle · </span>Sage concept</span></figcaption>
+          </figure>
+          <figure class="hero-slide hero-slide-life" role="group" aria-roledescription="slide" aria-label="2 of 3, Lifestyle photo" aria-hidden="true">
+            <picture>
+              <img src="assets/lifestyle.webp" alt="Sage Dino Bottle on an oak bench beside a linen tote at a woodland cabin" width="1448" height="1086" decoding="async">
+            </picture>
+            <figcaption class="hero-label">Everyday carry</figcaption>
+          </figure>
+          <figure class="hero-slide hero-slide-detail" role="group" aria-roledescription="slide" aria-label="3 of 3, Bottle detail photo" aria-hidden="true">
+            <picture>
+              <img src="assets/bottle.webp" alt="Close studio view of the matte sage Dino Bottle and its sculpted dinosaur cap" width="1120" height="1120" decoding="async">
+            </picture>
+            <figcaption class="hero-label">Matte sage finish</figcaption>
+          </figure>
+        </div>
+        <p id="hero-announcement" class="visually-hidden" role="status"></p>
+      </div>
+    </section>
+
+    <section class="benefits shell" aria-labelledby="benefits-title">
+      <h2 id="benefits-title" class="visually-hidden">Bottle features</h2>
+      <article class="benefit">
+        <div class="benefit-icon"><svg aria-hidden="true"><use href="#icon-temperature"/></svg></div>
+        <div><h3>Up to 24h insulation</h3><p>Double-wall vacuum design</p></div>
+      </article>
+      <article class="benefit">
+        <div class="benefit-icon"><svg aria-hidden="true"><use href="#icon-drop"/></svg></div>
+        <div><h3>Leak-proof seal</h3><p>Designed for a fully closed lid</p></div>
+      </article>
+      <article class="benefit">
+        <div class="benefit-icon"><svg aria-hidden="true"><use href="#icon-leaf"/></svg></div>
+        <div><h3>BPA-free silicone</h3><p>On specified food-contact parts</p></div>
+      </article>
+    </section>
+
+    <section class="collection content-shell" id="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <h2 class="section-title" id="collection-title">Find your bottle.</h2>
+        <p>Browse insulated bottles, coffee cups and plastic bottles. Add the styles and quantities you need to one inquiry.</p>
+      </div>
+      <div class="catalog-controls">
+        <div class="filters" id="capacity-filters" role="group" aria-label="Filter by capacity or category"></div>
+        <div class="catalog-search" role="search" aria-label="Search the collection">
+          <label class="visually-hidden" for="catalog-query">Search by name, model code or color</label>
+          <svg width="20" height="20" aria-hidden="true"><use href="#icon-search"/></svg>
+          <input id="catalog-query" type="search" placeholder="Search name, model or color" autocomplete="off">
+        </div>
+        <label class="field mobile-filter" for="catalog-filter">
+          <span>Size or category</span>
+          <select id="catalog-filter"></select>
+        </label>
+      </div>
+      <div class="catalog-meta">
+        <p id="catalog-count" role="status" aria-live="polite"></p>
+        <div class="sort-control">
+          <label for="catalog-sort">Sort by</label>
+          <select id="catalog-sort">
+            <option value="featured">Featured</option>
+            <option value="smallest">Size, small to large</option>
+            <option value="largest">Size, large to small</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-empty" id="no-products" hidden>
+        <h3>No bottles found</h3>
+        <p>Try a character name, a model code, or a different capacity.</p>
+        <button class="button button-outline" type="button" id="reset-catalog">Clear filters</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <noscript><p>Enable JavaScript to browse the collection and build an inquiry.</p></noscript>
+      <div class="catalog-actions" id="catalog-actions">
+        <button class="button button-outline" id="show-more" type="button">Show more</button>
+        <button class="text-link" id="show-all" type="button">Show all</button>
+      </div>
+    </section>
+
+    <section id="design" class="lifestyle shell" aria-labelledby="story-title">
+      <figure>
+        <img src="assets/morning-ritual.webp" alt="A hand reaches for the sage concept bottle on a sunlit kitchen counter" width="1448" height="1086" loading="lazy" decoding="async">
+        <figcaption class="story-caption">Dino Bottle shown in a concept finish</figcaption>
+      </figure>
+      <div class="story-copy">
+        <h2 id="story-title" class="section-title">A little wild.<br>Always in reach.</h2>
+        <p>Take a compact Mini on a short walk, tuck a Classic in your tote for the commute, or grab a Handle Tumbler for a longer day out.</p>
+        <a class="text-link" href="#collection">Compare bottle sizes</a>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews content-shell" aria-labelledby="review-title">
+      <div class="review-card">
+        <div class="review-intro">
+          <h2 id="review-title" class="section-title">What customers<br>might notice.</h2>
+          <p>Sample feedback for this storefront preview.</p>
+        </div>
+        <div class="review-carousel" role="region" aria-roledescription="carousel" aria-label="Sample customer reviews" tabindex="0">
+          <div class="review-viewport" aria-live="polite" aria-atomic="true">
+            <figure class="review-slide" aria-label="Review 1 of 3" aria-roledescription="slide">
+              <blockquote>“The little elephant fits in my tote with room for everything else. I reach for it on short trips.”</blockquote>
+              <figcaption>Everyday shopper · Mini Bottle</figcaption>
+            </figure>
+            <figure class="review-slide" aria-label="Review 2 of 3" aria-roledescription="slide" hidden>
+              <blockquote>“The dinosaur cap was the reason I picked it as a gift. Seeing the size beside the model code helped me choose.”</blockquote>
+              <figcaption>Gift shopper · Classic Bottle</figcaption>
+            </figure>
+            <figure class="review-slide" aria-label="Review 3 of 3" aria-roledescription="slide" hidden>
+              <blockquote>“I could shortlist several designs and put them into one quote request for our shop.”</blockquote>
+              <figcaption>Retail buyer · Mixed collection</figcaption>
+            </figure>
+          </div>
+          <div class="review-controls">
+            <button class="icon-button review-arrow" type="button" id="review-prev" aria-label="Previous review"><svg width="21" height="21" aria-hidden="true"><use href="#icon-prev"/></svg></button>
+            <div class="review-dots" aria-label="Choose a review">
+              <button class="review-dot" type="button" aria-label="Show review 1" aria-current="true"></button>
+              <button class="review-dot" type="button" aria-label="Show review 2"></button>
+              <button class="review-dot" type="button" aria-label="Show review 3"></button>
+            </div>
+            <button class="icon-button review-arrow" type="button" id="review-next" aria-label="Next review"><svg width="21" height="21" aria-hidden="true"><use href="#icon-next"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq content-shell" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" class="section-title">Frequently<br>asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="disclosure" name="bottle-faq">
+          <summary>Which sizes are available?</summary>
+          <p>The insulated range includes 200 mL Mini Bottles, 450 mL Classic Bottles, 560 mL Flip-Top Bottles, selected 600 mL XL Bottles and 650 mL Handle Tumblers. For a photo reference, add the design to an inquiry to confirm its capacity.</p>
+        </details>
+        <details class="disclosure" name="bottle-faq">
+          <summary>How long does a bottle hold its temperature?</summary>
+          <p>The supplier specifies 12–24 hours of temperature retention for the documented 200, 450, 560 and 650 mL families. For a 600 mL model, include your performance requirements in the inquiry.</p>
+        </details>
+        <details class="disclosure" name="bottle-faq">
+          <summary>Can I carry it in a bag?</summary>
+          <p>The documented designs use a silicone seal for leak protection. Close the lid and any drinking opening completely before packing it. See the model photos for lid and handle styles.</p>
+        </details>
+        <details class="disclosure" name="bottle-faq">
+          <summary>Which parts use BPA-free silicone?</summary>
+          <p>The supplier specifies BPA-free food-grade silicone for components such as seals, drinking straws and silicone character caps on documented models. Model options may also include a PVC character cap.</p>
+        </details>
+        <details class="disclosure" name="bottle-faq">
+          <summary>Can I customize a bottle or request a sample?</summary>
+          <p>Add the models you want to the inquiry and describe your artwork, finish or sample requirements. Available processes include screen printing, water transfer and heat transfer. Feasibility depends on the selected model.</p>
+        </details>
+        <details class="disclosure" name="bottle-faq">
+          <summary>How do quotes, minimum quantities and lead times work?</summary>
+          <p>Choose a model and option, then enter the estimated quantity in your inquiry. Pricing, minimum quantities, lead times and delivery terms can be confirmed in a quote for that selection.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner content-shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="poenyhome home">
+            <svg aria-hidden="true"><use href="#icon-logo"/></svg>poenyhome
+          </a>
+          <p>Stay Warm. Stay Cool.</p>
+        </div>
+        <div class="footer-links">
+          <h2>Explore</h2>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#collection">Collection</a>
+            <a href="#design">Design</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+        <div class="footer-quote">
+          <h2>Have a shortlist?</h2>
+          <p>Put your models and quantities in one inquiry.</p>
+          <button class="button button-inverse" type="button" data-open-cart aria-haspopup="dialog" aria-controls="inquiry-cart">Open inquiry cart</button>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>poenyhome concept storefront. Hero and lifestyle imagery show a concept finish.</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

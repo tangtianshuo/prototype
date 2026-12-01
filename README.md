@@ -1,19 +1,18 @@
-# 原型索引
+# poenyhome 饮具独立站原型
 
-本仓库按分支保存各个原型，`main` 仅保留本索引。
+本分支发布工作区现有的 poenyhome 静态原型。商品目录来自原型已整理的报价表和宣传图库，首屏及生活方式图片为概念效果图。
 
-| 原型 | 分支 | 内容与启动方式 |
-| --- | --- | --- |
-| Vallfirest 网站高保真复刻 | [prototype/vallfirest-html](https://github.com/tangtianshuo/prototype/tree/prototype/vallfirest-html) | 原生 HTML / CSS / JavaScript，含 78 个页面、原站图片、字体和文字。切换到该分支后执行 `python3 serve.py`，访问 `http://localhost:8090/`。 |
-| SENTRA 消防 / 安防 / 救援独立站 v2 | [prototype/sentra-safety-html](https://github.com/tangtianshuo/prototype/tree/prototype/sentra-safety-html) | 原生 HTML / CSS / JavaScript，46 页、24 件示例产品，中英文、响应式、全宽自动轮播与隐藏切换控件、搜索筛选及本地询价；执行 `python3 -m http.server 8086 --bind 127.0.0.1`，访问 `http://localhost:8086/`。Cloudflare Pages：[在线预览](https://prototype-sentra-safety-html.prototype-37z.pages.dev/)。 |
-| STRATA X1 航拍无人机 | [prototype/strata-x1-html](https://github.com/tangtianshuo/prototype/tree/prototype/strata-x1-html) | 单页 HTML，含全屏入场、三维环视、爆炸视图及规格下载。直接打开 `index.html`，或执行 `python3 -m http.server 8086 --bind 127.0.0.1`。Cloudflare Pages：[在线预览](https://prototype-strata-x1-html.prototype-37z.pages.dev/)。 |
+## 本地运行
 
-查看某个原型：
+    python3 -m http.server 8092 --bind 127.0.0.1
 
-```sh
-git clone --single-branch --branch prototype/vallfirest-html https://github.com/tangtianshuo/prototype.git
-cd prototype
-python3 serve.py
-```
+在浏览器访问 `http://127.0.0.1:8092/`。原型使用原生 HTML、CSS 和 JavaScript，无需安装依赖或构建。也可直接打开 `index.html`。
 
-每个原型的实现范围、验证结果和限制见对应分支的 README。
+## 内容与交互
+
+- 首页包含三图轮播、商品搜索及分类筛选、评价轮播与 FAQ。
+- 179 个商品条目包括 163 个报价表商品和 16 个图片参考款。商品详情由 `product.html?id=<商品标识>` 打开，支持图片切换与选规格。
+- 询盘购物车支持数量调整、浏览器本地保存、询盘预览、复制和下载。原型以本地导出交付询盘。
+- 评价为示例，图片参考款的缺失规格可在询盘中确认。图片与字体随分支提供，运行时资源均随原型提供。
+
+`manifest.json` 记录资源范围，`asset-audit.json` 和 `verification.json` 记录发布前检查，`screenshots/` 提供桌面和移动端截图。
