@@ -8,7 +8,7 @@
 | SENTRA 消防 / 安防 / 救援独立站 v2 | [prototype/sentra-safety-html](https://github.com/tangtianshuo/prototype/tree/prototype/sentra-safety-html) | 原生 HTML / CSS / JavaScript，46 页、24 件示例产品，中英文、响应式、全宽自动轮播与隐藏切换控件、搜索筛选及本地询价；执行 `python3 -m http.server 8086 --bind 127.0.0.1`，访问 `http://localhost:8086/`。Cloudflare Pages：[在线预览](https://prototype-sentra-safety-html.prototype-37z.pages.dev/)。 |
 | STRATA X1 航拍无人机 | [prototype/strata-x1-html](https://github.com/tangtianshuo/prototype/tree/prototype/strata-x1-html) | 单页 HTML，含全屏入场、三维环视、爆炸视图及规格下载。直接打开 `index.html`，或执行 `python3 -m http.server 8086 --bind 127.0.0.1`。Cloudflare Pages：[在线预览](https://prototype-strata-x1-html.prototype-37z.pages.dev/)。 |
 | poenyhome 饮具独立站 | [prototype/poenyhome-html](https://github.com/tangtianshuo/prototype/tree/prototype/poenyhome-html) | 原生 HTML / CSS / JavaScript，首页、179 个商品详情、搜索筛选和本地询盘导出；执行 `python3 -m http.server 8092 --bind 127.0.0.1`，访问 `http://127.0.0.1:8092/`。Cloudflare Pages：[在线预览](https://prototype-poenyhome-html.prototype-37z.pages.dev/)。 |
-| 外贸独立站原型（能源电力、汽配、工具） | [prototype/industrial-export-sites-html](https://github.com/tangtianshuo/prototype/tree/prototype/industrial-export-sites-html) | 原生 HTML / CSS / JavaScript，22 页，含应用选型、车型查件、工具套装切换和本地询价预览。执行 `python3 -m http.server 8095 --bind 127.0.0.1`，访问 `http://127.0.0.1:8095/`。Cloudflare Pages：待部署验证。 |
+| 外贸独立站原型（能源电力、汽配、工具） | [prototype/industrial-export-sites-html](https://github.com/tangtianshuo/prototype/tree/prototype/industrial-export-sites-html) | 原生 HTML / CSS / JavaScript，22 页，含应用选型、车型查件、工具套装切换和本地询价预览。执行 `python3 -m http.server 8095 --bind 127.0.0.1`，访问 `http://127.0.0.1:8095/`。Cloudflare Pages：[在线预览](https://prototype-industrial-export.prototype-37z.pages.dev/)。 |
 
 查看某个原型：
 
