@@ -1,20 +1,25 @@
-# 原型索引
+# 外贸独立站原型
 
-本仓库按分支保存各个原型，`main` 仅保留本索引。
+三套原创英文 B2B 静态站点，共 22 个 HTML 页面。中文入口连接三个行业，每站有首页、产品目录、3 个产品详情页、行业能力页和询价页。
 
-| 原型 | 分支 | 内容与启动方式 |
+| 品牌 | 行业 | 首页采购路径 |
 | --- | --- | --- |
-| Vallfirest 网站高保真复刻 | [prototype/vallfirest-html](https://github.com/tangtianshuo/prototype/tree/prototype/vallfirest-html) | 原生 HTML / CSS / JavaScript，含 78 个页面、原站图片、字体和文字。切换到该分支后执行 `python3 serve.py`，访问 `http://localhost:8090/`。 |
-| SENTRA 消防 / 安防 / 救援独立站 v2 | [prototype/sentra-safety-html](https://github.com/tangtianshuo/prototype/tree/prototype/sentra-safety-html) | 原生 HTML / CSS / JavaScript，46 页、24 件示例产品，中英文、响应式、全宽自动轮播与隐藏切换控件、搜索筛选及本地询价；执行 `python3 -m http.server 8086 --bind 127.0.0.1`，访问 `http://localhost:8086/`。Cloudflare Pages：[在线预览](https://prototype-sentra-safety-html.prototype-37z.pages.dev/)。 |
-| STRATA X1 航拍无人机 | [prototype/strata-x1-html](https://github.com/tangtianshuo/prototype/tree/prototype/strata-x1-html) | 单页 HTML，含全屏入场、三维环视、爆炸视图及规格下载。直接打开 `index.html`，或执行 `python3 -m http.server 8086 --bind 127.0.0.1`。Cloudflare Pages：[在线预览](https://prototype-strata-x1-html.prototype-37z.pages.dev/)。 |
-| poenyhome 饮具独立站 | [prototype/poenyhome-html](https://github.com/tangtianshuo/prototype/tree/prototype/poenyhome-html) | 原生 HTML / CSS / JavaScript，首页、179 个商品详情、搜索筛选和本地询盘导出；执行 `python3 -m http.server 8092 --bind 127.0.0.1`，访问 `http://127.0.0.1:8092/`。Cloudflare Pages：[在线预览](https://prototype-poenyhome-html.prototype-37z.pages.dev/)。 |
+| VOLTGRID | 能源电力 | 按光储联动、削峰和功率转换查看样例设备 |
+| APEX MOTION | 汽配 | 按车型、零件号和 OE 参考编号即时搜索 |
+| IRONLINE | 工具 | 切换电钻、角磨机、套筒组，查看规格和套装配置 |
 
-查看某个原型：
+## 本地启动
+
+从分支根目录直接打开 `index.html`，或启动静态 HTTP 服务。
 
 ```sh
-git clone --single-branch --branch prototype/vallfirest-html https://github.com/tangtianshuo/prototype.git
-cd prototype
-python3 serve.py
+python3 -m http.server 8095 --bind 127.0.0.1
 ```
 
-每个原型的实现范围、验证结果和限制见对应分支的 README。
+打开 http://127.0.0.1:8095/。已生成的 HTML、CSS、JavaScript、WebP、字体和 CSV 存放在原型内。编辑示例产品数据后，可运行 `node source/build.mjs` 重新生成 HTML 和规格 CSV。
+
+## 交互与数据
+
+目录提供搜索和分类筛选，详情页提供对应规格 CSV。询价会带入产品型号，支持校验和浏览器内预览。品牌、产品、参数和情景均为演示内容，图片为生成素材。无需外部运行时资源或服务端。
+
+静态引用检查见 `asset-audit.json`，浏览器验证范围见 `verification.json`，截图见 `screenshots/`。线上预览链接维护在仓库 `main` 分支的原型索引。

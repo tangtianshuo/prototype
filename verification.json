@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-05T10:47:04.441664+08:00",
+  "html_pages": 22,
+  "local_http": {
+    "status": "passed",
+    "files_matched": 55
+  },
+  "static_references": {
+    "status": "passed",
+    "missing": 0
+  },
+  "release": {
+    "largest_file_bytes": 541029,
+    "existing_pages_build_command": "passed locally with no media transformation"
+  },
+  "browser_qa_before_publication": {
+    "browser": "Chrome",
+    "viewports_width_px": [
+      320,
+      375,
+      768,
+      1024,
+      1440
+    ],
+    "checks": [
+      "Homepage selectors and part search",
+      "Catalog filters and product navigation",
+      "CSV downloads",
+      "Quote validation, preview, and editing",
+      "Responsive navigation and fallback links"
+    ],
+    "source": "Verified in the design pass before deployment. The deployed HTML and runtime assets are unchanged."
+  },
+  "limitations": [
+    "All brand and product information is illustrative.",
+    "Quote forms provide browser-only previews."
+  ]
+}

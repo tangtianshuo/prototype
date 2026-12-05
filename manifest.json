@@ -1,0 +1,48 @@
+{
+  "source": "Original HTML prototypes created in this workspace",
+  "entry": "index.html",
+  "sites": {
+    "energy": {
+      "entry": "energy/index.html",
+      "pages": [
+        "energy/capabilities.html",
+        "energy/catalog.html",
+        "energy/flow-pcs-125.html",
+        "energy/gridblock-418.html",
+        "energy/index.html",
+        "energy/quote.html",
+        "energy/sitecell-215.html"
+      ]
+    },
+    "autoparts": {
+      "entry": "autoparts/index.html",
+      "pages": [
+        "autoparts/capabilities.html",
+        "autoparts/catalog.html",
+        "autoparts/hb05-wheel-hub.html",
+        "autoparts/index.html",
+        "autoparts/quote.html",
+        "autoparts/rd280-vented-rotor.html",
+        "autoparts/sx45-strut-assembly.html"
+      ]
+    },
+    "tools": {
+      "entry": "tools/index.html",
+      "pages": [
+        "tools/capabilities.html",
+        "tools/catalog.html",
+        "tools/il-g18-angle-grinder.html",
+        "tools/il-h18-hammer-drill.html",
+        "tools/il-s46-socket-set.html",
+        "tools/index.html",
+        "tools/quote.html"
+      ]
+    }
+  },
+  "assets": {},
+  "external_runtime_dependencies": [],
+  "content": {
+    "images": "AI-generated for the prototype",
+    "product_data": "Illustrative sample data"
+  }
+}

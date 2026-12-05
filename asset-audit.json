@@ -1,0 +1,10 @@
+{
+  "root": "/Volumes/拓展/Projects/独立站/industrial-export-pages-release",
+  "html_files": 22,
+  "css_files": 2,
+  "unique_local_targets": 52,
+  "missing": [],
+  "outside_root": [],
+  "ok": true,
+  "scope": "Static HTML/CSS only; runtime JS requests and visual fidelity need browser checks."
+}
