@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Live WebGL 2, canvas changes between assembled and exploded, component marker, drag, keyboard, zoom and reset",
+    "Search, catalog source reference, CSV download, quote model prefill and local inquiry draft",
+    "Deep-linked fleet filters, no-result recovery, solution-to-model navigation, FAQ",
+    "390px mobile layout, accessible navigation and touch mode switching",
+    "No-WebGL fallback with static assembled/exploded states and component descriptions",
+    "39 local HTTP pages returned 200 with the UAVIVO title",
+    "820px tablet and direct file navigation/search",
+    "99 static resource and link targets, zero missing paths"
+  ],
+  "errors": [],
+  "failures": [],
+  "html_pages": 39,
+  "catalog_models": 20,
+  "civil_solutions": 8,
+  "tested_viewports_css_px": [
+    390,
+    820,
+    1440
+  ],
+  "screenshots": [
+    "screenshots/home-desktop.png",
+    "screenshots/home-mobile.png",
+    "screenshots/3d-exploded.png"
+  ]
+}

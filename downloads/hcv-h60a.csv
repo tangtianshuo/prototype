@@ -1,0 +1,6 @@
+﻿Model,Aircraft family,Catalog page,Specification,Value
+HCV_H60A,Hexacopters,11,Maximum takeoff weight,55 kg
+HCV_H60A,Hexacopters,11,Typical payload,14 kg
+HCV_H60A,Hexacopters,11,Maximum payload,25 kg
+HCV_H60A,Hexacopters,11,Wheelbase,2100 mm
+HCV_H60A,Hexacopters,11,Ingress protection,IP54

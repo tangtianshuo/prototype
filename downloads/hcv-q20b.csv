@@ -1,0 +1,7 @@
+﻿Model,Aircraft family,Catalog page,Specification,Value
+HCV_Q20B,Quadcopters,8,Maximum takeoff weight,20 kg
+HCV_Q20B,Quadcopters,8,Typical payload,2 kg
+HCV_Q20B,Quadcopters,8,Maximum payload,5 kg
+HCV_Q20B,Quadcopters,8,No-load flight time,Up to 30 min
+HCV_Q20B,Quadcopters,8,Wheelbase,1300 mm
+HCV_Q20B,Quadcopters,8,Ingress protection,IP54

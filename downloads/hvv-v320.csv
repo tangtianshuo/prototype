@@ -1,0 +1,6 @@
+﻿Model,Aircraft family,Catalog page,Specification,Value
+HVV_V320,Compound-wing VTOL,25,Wingspan,3200 mm
+HVV_V320,Compound-wing VTOL,25,Maximum takeoff weight,23 kg
+HVV_V320,Compound-wing VTOL,25,Maximum payload,4 kg
+HVV_V320,Compound-wing VTOL,25,Catalog flight time,150 min
+HVV_V320,Compound-wing VTOL,25,Ingress protection,IP54

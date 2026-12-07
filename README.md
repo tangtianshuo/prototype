@@ -1,21 +1,34 @@
-# 原型索引
+# UAVIVO 无人机独立站原型
 
-本仓库按分支保存各个原型，`main` 仅保留本索引。
+以 UAVIVO 旧站的英文品牌内容和业务栏目为基础重建设计。交付 39 个静态页面，覆盖 5 个民用产品系列、20 个机型、8 个行业应用，以及 3D Studio、关于、支持、下载、文章和询价。
 
-| 原型 | 分支 | 内容与启动方式 |
-| --- | --- | --- |
-| Vallfirest 网站高保真复刻 | [prototype/vallfirest-html](https://github.com/tangtianshuo/prototype/tree/prototype/vallfirest-html) | 原生 HTML / CSS / JavaScript，含 78 个页面、原站图片、字体和文字。切换到该分支后执行 `python3 serve.py`，访问 `http://localhost:8090/`。 |
-| SENTRA 消防 / 安防 / 救援独立站 v2 | [prototype/sentra-safety-html](https://github.com/tangtianshuo/prototype/tree/prototype/sentra-safety-html) | 原生 HTML / CSS / JavaScript，46 页、24 件示例产品，中英文、响应式、全宽自动轮播与隐藏切换控件、搜索筛选及本地询价；执行 `python3 -m http.server 8086 --bind 127.0.0.1`，访问 `http://localhost:8086/`。Cloudflare Pages：[在线预览](https://prototype-sentra-safety-html.prototype-37z.pages.dev/)。 |
-| STRATA X1 航拍无人机 | [prototype/strata-x1-html](https://github.com/tangtianshuo/prototype/tree/prototype/strata-x1-html) | 单页 HTML，含全屏入场、三维环视、爆炸视图及规格下载。直接打开 `index.html`，或执行 `python3 -m http.server 8086 --bind 127.0.0.1`。Cloudflare Pages：[在线预览](https://prototype-strata-x1-html.prototype-37z.pages.dev/)。 |
-| poenyhome 饮具独立站 | [prototype/poenyhome-html](https://github.com/tangtianshuo/prototype/tree/prototype/poenyhome-html) | 原生 HTML / CSS / JavaScript，首页、179 个商品详情、搜索筛选和本地询盘导出；执行 `python3 -m http.server 8092 --bind 127.0.0.1`，访问 `http://127.0.0.1:8092/`。Cloudflare Pages：[在线预览](https://prototype-poenyhome-html.prototype-37z.pages.dev/)。 |
-| 外贸独立站原型（能源电力、汽配、工具） | [prototype/industrial-export-sites-html](https://github.com/tangtianshuo/prototype/tree/prototype/industrial-export-sites-html) | 原生 HTML / CSS / JavaScript，22 页，含应用选型、车型查件、工具套装切换和本地询价预览。执行 `python3 -m http.server 8095 --bind 127.0.0.1`，访问 `http://127.0.0.1:8095/`。Cloudflare Pages：[在线预览](https://prototype-industrial-export.prototype-37z.pages.dev/)。 |
+## 预览
 
-查看某个原型：
+在原型根目录运行：
 
 ```sh
-git clone --single-branch --branch prototype/vallfirest-html https://github.com/tangtianshuo/prototype.git
-cd prototype
-python3 serve.py
+python3 -m http.server 8097 --bind 127.0.0.1
 ```
 
-每个原型的实现范围、验证结果和限制见对应分支的 README。
+访问 `http://127.0.0.1:8097/`。首页、产品目录和 3D Studio 也可直接打开各自的 `index.html`。静态发布目录为仓库根目录。
+
+- 产品目录支持系列筛选、机型搜索和筛选链接。每个机型有独立详情页与 CSV 参数下载。
+- 首页和 3D Studio 使用原 STRATA X1 概念机几何。支持整机和爆炸视图、拖拽、触摸、键盘、缩放、复位和四个部件定位。WebGL 2 不可用时可切换两个静态视图。
+- 询价表单在浏览器中生成草稿。选用邮件客户端时，由访客核对并发送。
+
+## 内容依据
+
+- 产品与服务资料来自用户提供的 Heyzine 画册《UAV Product Catalog》（翻书编号 `91011cb3d8`，50 页）。采用画册第 7–9、11–13、23、25、27–28 页的民用机型信息，以及第 49 页的服务资料。产品页和 CSV 同时保留页码和适用的参数条件。
+- UAVIVO 旧站提供品牌图、场景图、联系方式、行业栏目、支持结构和采购文章。原型号素材库提供各机型独立图。行业图片用作场景说明，旧站里的示例公司、模板报价和无凭证的促销条款未迁移。
+- STRATA X1 是概念机。其 3D 几何与静态图来自 STRATA X1 原型，独立于画册规格。
+- 目录范围为民用应用。武器化机型、相关能力和原站购物结账业务未纳入此静态原型。
+
+## 维护
+
+```sh
+python3 source/build.py
+npm --prefix source/viewer ci
+npm --prefix source/viewer run build
+```
+
+产品、应用和 FAQ 数据位于 `source/content.py`。构建脚本更新页面、站内搜索索引和 CSV。修改 3D 源码后执行 npm 构建。HTML、样式、字体和浏览器脚本已打包，预览时无需执行构建。

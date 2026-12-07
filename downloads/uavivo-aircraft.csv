@@ -1,0 +1,105 @@
+﻿Model,Aircraft family,Catalog page,Specification,Value
+HCV_Q20,Quadcopters,8,Maximum takeoff weight,20 kg
+HCV_Q20,Quadcopters,8,Typical payload,5 kg
+HCV_Q20,Quadcopters,8,Maximum payload,10 kg
+HCV_Q20,Quadcopters,8,No-load flight time,Up to 30 min
+HCV_Q20,Quadcopters,8,Wheelbase,950 mm
+HCV_Q20,Quadcopters,8,Ingress protection,IP54
+HCV_Q5A,Quadcopters,7,Maximum takeoff weight,6 kg
+HCV_Q5A,Quadcopters,7,Maximum payload,2 kg
+HCV_Q5A,Quadcopters,7,Catalog flight time,30 min
+HCV_Q5A,Quadcopters,7,Wheelbase,550 mm
+HCV_Q5A,Quadcopters,7,Ingress protection,IP54
+HCV_Q6A,Quadcopters,7,Takeoff weight,6 kg
+HCV_Q6A,Quadcopters,7,Maximum payload,3 kg
+HCV_Q6A,Quadcopters,7,Catalog flight time,30 min
+HCV_Q6A,Quadcopters,7,Wheelbase,680 mm
+HCV_Q6A,Quadcopters,7,Ingress protection,IP54
+HCV_Q20B,Quadcopters,8,Maximum takeoff weight,20 kg
+HCV_Q20B,Quadcopters,8,Typical payload,2 kg
+HCV_Q20B,Quadcopters,8,Maximum payload,5 kg
+HCV_Q20B,Quadcopters,8,No-load flight time,Up to 30 min
+HCV_Q20B,Quadcopters,8,Wheelbase,1300 mm
+HCV_Q20B,Quadcopters,8,Ingress protection,IP54
+HCV_Q25,Quadcopters,8,Maximum takeoff weight,25 kg
+HCV_Q25,Quadcopters,8,Typical payload,5 kg
+HCV_Q25,Quadcopters,8,Maximum payload,10 kg
+HCV_Q25,Quadcopters,8,No-load flight time,Up to 30 min
+HCV_Q25,Quadcopters,8,Wheelbase,1350 mm
+HCV_Q25,Quadcopters,8,Ingress protection,IP54
+HCV_H15,Hexacopters,9,Maximum takeoff weight,11.5 kg
+HCV_H15,Hexacopters,9,Maximum payload,8 kg
+HCV_H15,Hexacopters,9,No-load flight time,Up to 30 min
+HCV_H15,Hexacopters,9,Wheelbase,960 mm
+HCV_H15,Hexacopters,9,Ingress protection,IP54
+HCV_H30,Hexacopters,9,Maximum takeoff weight,30 kg
+HCV_H30,Hexacopters,9,Maximum payload,15 kg
+HCV_H30,Hexacopters,9,No-load flight time,Up to 30 min
+HCV_H30,Hexacopters,9,Wheelbase,1290 mm
+HCV_H30,Hexacopters,9,Ingress protection,IP54
+HCV_H30B,Hexacopters,9,Maximum takeoff weight,30 kg
+HCV_H30B,Hexacopters,9,Typical payload,6 kg
+HCV_H30B,Hexacopters,9,Maximum payload,12 kg
+HCV_H30B,Hexacopters,9,No-load flight time,Up to 30 min
+HCV_H30B,Hexacopters,9,Wheelbase,1280 mm
+HCV_H30B,Hexacopters,9,Ingress protection,IP54
+HCV_H60A,Hexacopters,11,Maximum takeoff weight,55 kg
+HCV_H60A,Hexacopters,11,Typical payload,14 kg
+HCV_H60A,Hexacopters,11,Maximum payload,25 kg
+HCV_H60A,Hexacopters,11,Wheelbase,2100 mm
+HCV_H60A,Hexacopters,11,Ingress protection,IP54
+HCV_H70C,Hexacopters,12,Maximum takeoff weight,78 kg
+HCV_H70C,Hexacopters,12,Maximum payload,35 kg
+HCV_H70C,Hexacopters,12,Flight time with 35 kg payload,Up to 20 min
+HCV_H70C,Hexacopters,12,Wheelbase,1941 mm
+HCV_H70C,Hexacopters,12,Ingress protection,IP54
+HCV_Q20X,Tethered UAVs,13,Maximum takeoff weight,20 kg
+HCV_Q20X,Tethered UAVs,13,Maximum payload,2 kg
+HCV_Q20X,Tethered UAVs,13,Continuous operation with tether,Over 12 h
+HCV_Q20X,Tethered UAVs,13,Standard tether cable,110 m
+HCV_Q20X,Tethered UAVs,13,Ingress protection,IP54
+HCV_Q25X,Tethered UAVs,13,Maximum takeoff weight,32 kg
+HCV_Q25X,Tethered UAVs,13,Maximum payload,5 kg
+HCV_Q25X,Tethered UAVs,13,Continuous operation with tether,Over 12 h
+HCV_Q25X,Tethered UAVs,13,Standard tether cable,110 m
+HCV_Q25X,Tethered UAVs,13,Ingress protection,IP54
+HCV_H30X,Tethered UAVs,13,Maximum takeoff weight,30 kg
+HCV_H30X,Tethered UAVs,13,Maximum payload,8 kg
+HCV_H30X,Tethered UAVs,13,Continuous operation with tether,Over 12 h
+HCV_H30X,Tethered UAVs,13,Standard tether cable,110 m
+HCV_H30X,Tethered UAVs,13,Ingress protection,IP54
+HVV_V218,Compound-wing VTOL,23,Wingspan,2180 mm
+HVV_V218,Compound-wing VTOL,23,Maximum takeoff weight,7 kg
+HVV_V218,Compound-wing VTOL,23,Maximum payload,1 kg
+HVV_V218,Compound-wing VTOL,23,Catalog flight time,125 min
+HVV_V218,Compound-wing VTOL,23,Ingress protection,IP54
+HVV_V320,Compound-wing VTOL,25,Wingspan,3200 mm
+HVV_V320,Compound-wing VTOL,25,Maximum takeoff weight,23 kg
+HVV_V320,Compound-wing VTOL,25,Maximum payload,4 kg
+HVV_V320,Compound-wing VTOL,25,Catalog flight time,150 min
+HVV_V320,Compound-wing VTOL,25,Ingress protection,IP54
+HVV_V360,Compound-wing VTOL,25,Wingspan,3600 mm
+HVV_V360,Compound-wing VTOL,25,Maximum takeoff weight,30 kg
+HVV_V360,Compound-wing VTOL,25,Maximum payload,10 kg
+HVV_V360,Compound-wing VTOL,25,Flight time with 2.5 kg payload,260 min
+HVV_V360,Compound-wing VTOL,25,Ingress protection,IP54
+HCV-Q10Z,Agricultural UAVs,27,Tank capacity,10 L
+HCV-Q10Z,Agricultural UAVs,27,Unloaded endurance,20 min
+HCV-Q10Z,Agricultural UAVs,27,Fully loaded endurance,8 min
+HCV-Q10Z,Agricultural UAVs,27,Wheelbase,1605 mm
+HCV-Q10Z,Agricultural UAVs,27,Ingress protection,IP54
+HCV-Q20Z,Agricultural UAVs,28,Tank capacity,20 L
+HCV-Q20Z,Agricultural UAVs,28,Unloaded endurance,25 min
+HCV-Q20Z,Agricultural UAVs,28,Fully loaded endurance,10 min
+HCV-Q20Z,Agricultural UAVs,28,Wheelbase,1625 mm
+HCV-Q20Z,Agricultural UAVs,28,Ingress protection,IP54
+HCV-Q30Z,Agricultural UAVs,28,Tank capacity,30 L
+HCV-Q30Z,Agricultural UAVs,28,Unloaded endurance,20 min
+HCV-Q30Z,Agricultural UAVs,28,Fully loaded endurance,8 min
+HCV-Q30Z,Agricultural UAVs,28,Wheelbase,2050 mm
+HCV-Q30Z,Agricultural UAVs,28,Ingress protection,IP54
+HCV-Q50Z,Agricultural UAVs,28,Tank capacity,50 L
+HCV-Q50Z,Agricultural UAVs,28,Unloaded endurance,20 min
+HCV-Q50Z,Agricultural UAVs,28,Fully loaded endurance,8 min
+HCV-Q50Z,Agricultural UAVs,28,Wheelbase,2280 mm
+HCV-Q50Z,Agricultural UAVs,28,Ingress protection,IP54

@@ -1,0 +1,7 @@
+﻿Model,Aircraft family,Catalog page,Specification,Value
+HCV_H30B,Hexacopters,9,Maximum takeoff weight,30 kg
+HCV_H30B,Hexacopters,9,Typical payload,6 kg
+HCV_H30B,Hexacopters,9,Maximum payload,12 kg
+HCV_H30B,Hexacopters,9,No-load flight time,Up to 30 min
+HCV_H30B,Hexacopters,9,Wheelbase,1280 mm
+HCV_H30B,Hexacopters,9,Ingress protection,IP54
