@@ -170,7 +170,7 @@ def viewer(root, short=False):
     )
     header = f'''
       <div class="studio-copy">
-        <h2>See the airframe<br>from every angle.</h2>
+        <h2>See the airframe<br> from every angle.</h2>
         <p>Explore the STRATA X1 concept. Switch to the exploded view to locate the rotors, battery, flight controller and camera gimbal.</p>
         {text_link(root + "studio/index.html", "Open 3D Studio") if short else ""}
       </div>''' if short else ""
@@ -194,7 +194,7 @@ def viewer(root, short=False):
             <div id="part-readout" class="part-readout" hidden><strong id="part-title"></strong><span id="part-description"></span></div>
           </div>
           <div class="viewer-footer">
-            <p id="viewer-help"><span class="requires-3d">Drag to orbit · Pinch or use + and − to zoom</span><span class="fallback-only">Static preview · Choose either view above</span><span class="visually-hidden">Focus the model to use arrow keys, plus, minus and Home.</span></p>
+            <p id="viewer-help"><span class="requires-3d">Drag to orbit · Pinch or use + and − to zoom</span><span class="fallback-only">Static preview · Choose either view above</span><span class="visually-hidden requires-3d">Focus the model to use arrow keys, plus, minus and Home.</span></p>
             <div class="viewer-tools requires-3d" role="group" aria-label="Camera controls">
               <button class="icon-button" id="orbit-left" type="button" aria-label="Orbit left" title="Orbit left">{icon('left')}</button>
               <button class="icon-button" id="orbit-right" type="button" aria-label="Orbit right" title="Orbit right">{icon('right')}</button>
@@ -328,7 +328,7 @@ def about(root):
     return f'''
     {intro(root, "About", "About UAVIVO.", "UAVIVO provides aerial systems and configuration support for commercial operations.")}
     <section class="section shell split-layout">
-      <div><h2>From application<br>to deployment.</h2></div>
+      <div><h2>From application<br> to deployment.</h2></div>
       <div><p>UAVIVO connects industrial, agricultural and survey teams with UAV platforms suited to their operating environment and equipment needs.</p><p>The product catalog lists Jiejie Gao (Zhangjiagang) Technology Co., Ltd. as the manufacturer. UAVIVO lists office contacts in Guangzhou, Shanghai, Yiwu and Chengdu.</p>
       {text_link(root + "contact/index.html", "Contact UAVIVO")}</div>
     </section>
