@@ -13,6 +13,8 @@ ICONS = {
     "arrow": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
     "diagonal": '<path d="M6 18 18 6M8 6h10v10"/>',
     "search": '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
+    "play": '<path d="M8 5v14l11-7L8 5Z"/>',
+    "pause": '<path d="M9 5v14m6-14v14"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "close": '<path d="m6 6 12 12M18 6 6 18"/>',
     "cube": '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/>',
@@ -94,6 +96,7 @@ def footer(root):
 
 def page(path, title, description, current, body, viewer=False):
     root = "../" * (len(Path(path).parts) - 1)
+    film_script = '\n  <script src="assets/hero-film.js" defer></script>' if current == "home" else ""
     rendered = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -106,7 +109,7 @@ def page(path, title, description, current, body, viewer=False):
   <link rel="preload" href="{root}assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{root}assets/site.css">
   <script src="{root}assets/search-index.js" defer></script>
-  <script src="{root}assets/site.js" defer></script>
+  <script src="{root}assets/site.js" defer></script>{film_script}
   {'<script src="' + root + 'assets/viewer/viewer.js" defer></script>' if viewer else ''}
 </head>
 <body data-root="{root}">
@@ -215,18 +218,23 @@ def home(root):
     featured = ''.join(product_card(root, by_id[model]) for model in ("HCV_Q20", "HVV_V320", "HCV-Q20Z"))
     solutions = ''.join(solution_card(root, key) for key in ("industrial-inspection", "mapping-surveying", "agriculture-forestry"))
     return f'''
-    <section class="hero">
-      <div class="hero-back" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-stage">
+        <img class="hero-poster" src="{root}assets/film/strata-x1-poster.webp" alt="STRATA X1 quadcopter concept" width="1440" height="960" fetchpriority="high">
+        <video id="hero-film" class="hero-film" data-src="{root}assets/film/strata-x1-reveal.mp4" data-compact-src="{root}assets/film/strata-x1-reveal-compact.mp4" preload="none" muted playsinline loop aria-hidden="true"></video>
+        <div class="hero-film-tools">
+          <p><strong>STRATA X1</strong><span>Concept film</span></p>
+          <button type="button" class="film-toggle" aria-controls="hero-film" aria-label="Play concept film" hidden>
+            <span class="film-play">{icon('play')}</span><span class="film-pause">{icon('pause')}</span>
+          </button>
+        </div>
+      </div>
       <div class="shell hero-shell">
         <div class="hero-text">
-          <h1>Built for<br>field work.</h1>
+          <h1 id="home-title">Built for<br> field work.</h1>
           <p>Industrial UAV systems for inspection, surveying and work across demanding terrain.</p>
-          <div class="actions">{button(root + 'products/index.html', 'Explore aircraft', 'primary', 'arrow')}{button('#airframe', 'View 3D concept', 'hero-quiet', 'cube')}</div>
+          <div class="actions">{button('#airframe', 'Explore in 3D', 'primary', 'cube')}{button(root + 'products/index.html', 'Browse aircraft', 'hero-quiet', 'arrow')}</div>
         </div>
-        <a href="{root + product_path("HCV_Q20")}" class="hero-aircraft" aria-label="View HCV_Q20 specifications">
-          {photo(root, 'hcv-q20', 'HCV_Q20 carbon-fiber quadcopter', 'fetchpriority="high"')}
-        </a>
-        <a class="hero-label" href="{root + product_path("HCV_Q20")}"><span>Featured aircraft</span><strong>HCV_Q20</strong>{icon("diagonal")}</a>
       </div>
     </section>
     <div class="family-bar" aria-label="Aircraft families"><div class="shell family-bar-inner">

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/search-index.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/hero-film.js" defer></script>
   <script src="assets/viewer/viewer.js" defer></script>
 </head>
 <body data-root="">
@@ -28,18 +29,23 @@
       </div>
     </header>
   <main id="content">
-    <section class="hero">
-      <div class="hero-back" aria-hidden="true"></div>
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-stage">
+        <img class="hero-poster" src="assets/film/strata-x1-poster.webp" alt="STRATA X1 quadcopter concept" width="1440" height="960" fetchpriority="high">
+        <video id="hero-film" class="hero-film" data-src="assets/film/strata-x1-reveal.mp4" data-compact-src="assets/film/strata-x1-reveal-compact.mp4" preload="none" muted playsinline loop aria-hidden="true"></video>
+        <div class="hero-film-tools">
+          <p><strong>STRATA X1</strong><span>Concept film</span></p>
+          <button type="button" class="film-toggle" aria-controls="hero-film" aria-label="Play concept film" hidden>
+            <span class="film-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></span><span class="film-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></span>
+          </button>
+        </div>
+      </div>
       <div class="shell hero-shell">
         <div class="hero-text">
-          <h1>Built for<br>field work.</h1>
+          <h1 id="home-title">Built for<br> field work.</h1>
           <p>Industrial UAV systems for inspection, surveying and work across demanding terrain.</p>
-          <div class="actions"><a class="button button--primary" href="products/index.html">Explore aircraft<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button--hero-quiet" href="#airframe">View 3D concept<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></a></div>
+          <div class="actions"><a class="button button--primary" href="#airframe">Explore in 3D<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></a><a class="button button--hero-quiet" href="products/index.html">Browse aircraft<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
         </div>
-        <a href="products/hcv-q20/index.html" class="hero-aircraft" aria-label="View HCV_Q20 specifications">
-          <img src="assets/images/hcv-q20.webp" alt="HCV_Q20 carbon-fiber quadcopter" fetchpriority="high">
-        </a>
-        <a class="hero-label" href="products/hcv-q20/index.html"><span>Featured aircraft</span><strong>HCV_Q20</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
       </div>
     </section>
     <div class="family-bar" aria-label="Aircraft families"><div class="shell family-bar-inner">

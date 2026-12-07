@@ -12,6 +12,7 @@ python3 -m http.server 8097 --bind 127.0.0.1
 
 访问 `http://127.0.0.1:8097/`。首页、产品目录和 3D Studio 也可直接打开各自的 `index.html`。静态发布目录为仓库根目录。
 
+- 首页首屏播放 8 秒 STRATA X1 3D 播片，包含整机环绕、云台特写和结构分解。播片默认静音循环，提供暂停按钮，小屏加载轻量版本。
 - 产品目录支持系列筛选、机型搜索和筛选链接。每个机型有独立详情页与 CSV 参数下载。
 - 首页和 3D Studio 使用原 STRATA X1 概念机几何。支持整机和爆炸视图、拖拽、触摸、键盘、缩放、复位和四个部件定位。WebGL 2 不可用时可切换两个静态视图。
 - 询价表单在浏览器中生成草稿。选用邮件客户端时，由访客核对并发送。
@@ -31,4 +32,4 @@ npm --prefix source/viewer ci
 npm --prefix source/viewer run build
 ```
 
-产品、应用和 FAQ 数据位于 `source/content.py`。构建脚本更新页面、站内搜索索引和 CSV。修改 3D 源码后执行 npm 构建。HTML、样式、字体和浏览器脚本已打包，预览时无需执行构建。
+产品、应用和 FAQ 数据位于 `source/content.py`。构建脚本更新页面、站内搜索索引和 CSV。修改交互式 3D 查看器后执行 npm 构建。首页播片使用同一份机身几何，镜头源码位于 `source/viewer/reveal.js`，视频和封面已提交到 `assets/film/`。HTML、样式、字体和浏览器脚本已打包，预览时无需执行构建。

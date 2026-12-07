@@ -2,9 +2,13 @@
   "root": ".",
   "html_files": 39,
   "css_files": 1,
-  "unique_local_targets": 99,
+  "unique_local_targets": 101,
   "missing": [],
   "outside_root": [],
   "ok": true,
-  "scope": "Static HTML/CSS only; runtime JS requests and visual fidelity need browser checks."
+  "scope": "Static HTML/CSS only; runtime JS requests and visual fidelity need browser checks.",
+  "homepage_film_sources": [
+    "assets/film/strata-x1-reveal.mp4",
+    "assets/film/strata-x1-reveal-compact.mp4"
+  ]
 }
