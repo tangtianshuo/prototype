@@ -22,7 +22,9 @@
   "screenshots": [
     "screenshots/home-desktop.png",
     "screenshots/home-mobile.png",
-    "screenshots/3d-exploded.png"
+    "screenshots/3d-exploded.png",
+    "screenshots/catalog-desktop.png",
+    "screenshots/home-demo.png"
   ],
   "homepage_film": {
     "metadata": {
@@ -38,6 +40,15 @@
       "Catalog and interactive explorer routes, including explode",
       "390px phone playback and film-first layout",
       "Reduced-motion still and optional manual playback"
+    ],
+    "errors": []
+  },
+  "site_redesign": {
+    "checks": [
+      "Desktop playback, accessible dropdown with Escape, family filter, site search and model inquiry",
+      "Live WebGL exploded view, component selection, offscreen film pause and demonstration email draft",
+      "390px compact film, responsive layout and mobile support dropdown",
+      "820px reduced-motion poster and clean network/console"
     ],
     "errors": []
   }

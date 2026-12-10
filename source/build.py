@@ -15,6 +15,7 @@ ICONS = {
     "search": '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
     "play": '<path d="M8 5v14l11-7L8 5Z"/>',
     "pause": '<path d="M9 5v14m6-14v14"/>',
+    "chevron": '<path d="m6 9 6 6 6-6"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "close": '<path d="m6 6 12 12M18 6 6 18"/>',
     "cube": '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/>',
@@ -53,22 +54,51 @@ def text_link(url, label, symbol="arrow"):
 
 
 def nav(root, current, path):
-    pages = [("products", "Products", "products/index.html"), ("solutions", "Solutions", "solutions/index.html"),
-             ("studio", "3D Studio", "studio/index.html"), ("support", "Support", "support/index.html"),
-             ("about", "About", "about/index.html")]
+    pages = [
+        ("home", "Home", "index.html"),
+        ("about", "About UAVIVO", "about/index.html"),
+        ("products", "Products", "products/index.html"),
+        ("solutions", "Solutions", "solutions/index.html"),
+        ("insights", "Insights", "insights/index.html"),
+        ("support", "Support", "support/index.html"),
+    ]
+    submenus = {
+        "products": [
+            ("All aircraft", "products/index.html"),
+            *((label, f"products/index.html?family={key}") for key, (label, _) in FAMILIES.items()),
+            ("3D Studio", "studio/index.html"),
+        ],
+        "support": [
+            ("Service & training", "about/index.html#services"),
+            ("FAQs", "support/index.html#faq"),
+            ("Downloads", "support/index.html#downloads"),
+            ("Contact support", "contact/index.html?topic=support"),
+        ],
+    }
     links = []
     for key, label, destination in pages:
-        active = ' aria-current="page"' if path == destination else ' data-active' if key == current else ""
-        links.append(f'<a href="{root}{destination}"{active}>{label}</a>')
-    links.append(f'<a class="mobile-contact" href="{root}contact/index.html">Request a quote</a>')
+        active = path == destination
+        section = key == current or (key == "products" and current == "studio")
+        state = ' aria-current="page"' if active else ' data-active' if section else ""
+        if key in submenus:
+            children = "".join(f'<li><a href="{root}{url}">{escape(text)}</a></li>' for text, url in submenus[key])
+            links.append(f'''<li class="nav-group">
+              <div class="nav-item"><a href="{root}{destination}"{state}>{label}</a>
+                <button class="nav-expander" type="button" aria-expanded="false" aria-controls="nav-{key}" aria-label="Show {label.lower()} menu">{icon("chevron")}</button>
+              </div>
+              <ul class="nav-dropdown" id="nav-{key}" hidden>{children}</ul>
+            </li>''')
+        else:
+            links.append(f'<li><a href="{root}{destination}"{state}>{label}</a></li>')
+    links.append(f'<li class="mobile-contact"><a href="{root}contact/index.html">Contact us</a></li>')
     return f'''
     <header class="header">
       <div class="shell header-inner">
         <a class="brand" href="{root}index.html" aria-label="UAVIVO home">{photo(root, "uavivo-logo", "UAVIVO", 'width="144" height="44"')}</a>
-        <nav id="main-nav" aria-label="Main navigation">{"".join(links)}</nav>
+        <nav id="main-nav" aria-label="Main navigation"><ul class="nav-list">{"".join(links)}</ul></nav>
         <div class="header-actions">
+          {button(root + "contact/index.html", "Contact us", "nav")}
           <button class="icon-button search-toggle" type="button" data-search-open aria-label="Search site">{icon("search")}</button>
-          {button(root + "contact/index.html", "Request a quote", "nav")}
           <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">{icon("menu")}</button>
         </div>
       </div>
@@ -173,9 +203,8 @@ def viewer(root, short=False):
     )
     header = f'''
       <div class="studio-copy">
-        <h2>See the airframe<br> from every angle.</h2>
-        <p>Explore the STRATA X1 concept. Switch to the exploded view to locate the rotors, battery, flight controller and camera gimbal.</p>
-        {text_link(root + "studio/index.html", "Open 3D Studio") if short else ""}
+        <div><h2>Inside the airframe</h2><p>Rotate the STRATA X1 concept or switch to the exploded view to inspect the rotors, battery, flight controller and camera gimbal.</p></div>
+        {text_link(root + "studio/index.html", "Open 3D Studio")}
       </div>''' if short else ""
     title = 'STRATA X1 concept'
     return f'''
@@ -216,49 +245,78 @@ def viewer(root, short=False):
 def home(root):
     by_id = {row[0]: row for row in PRODUCT_ROWS}
     featured = ''.join(product_card(root, by_id[model]) for model in ("HCV_Q20", "HVV_V320", "HCV-Q20Z"))
-    solutions = ''.join(solution_card(root, key) for key in ("industrial-inspection", "mapping-surveying", "agriculture-forestry"))
     return f'''
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-stage">
         <img class="hero-poster" src="{root}assets/film/strata-x1-poster.webp" alt="STRATA X1 quadcopter concept" width="1440" height="960" fetchpriority="high">
         <video id="hero-film" class="hero-film" data-src="{root}assets/film/strata-x1-reveal.mp4" data-compact-src="{root}assets/film/strata-x1-reveal-compact.mp4" preload="none" muted playsinline loop aria-hidden="true"></video>
+      </div>
+      <div class="shell hero-shell">
+        <div class="hero-text">
+          <h1 id="home-title">STRATA X1</h1>
+          <p>See the STRATA X1 concept in motion and explore the assemblies inside.</p>
+          <div class="actions">{button('#airframe', 'Explore in 3D', 'primary', 'cube')}{button(root + 'products/index.html', 'Browse aircraft', 'hero-quiet')}</div>
+        </div>
         <div class="hero-film-tools">
-          <p><strong>STRATA X1</strong><span>Concept film</span></p>
+          <p>Concept film <span>8 seconds</span></p>
           <button type="button" class="film-toggle" aria-controls="hero-film" aria-label="Play concept film" hidden>
             <span class="film-play">{icon('play')}</span><span class="film-pause">{icon('pause')}</span>
           </button>
         </div>
       </div>
-      <div class="shell hero-shell">
-        <div class="hero-text">
-          <h1 id="home-title">Built for<br> field work.</h1>
-          <p>Industrial UAV systems for inspection, surveying and work across demanding terrain.</p>
-          <div class="actions">{button('#airframe', 'Explore in 3D', 'primary', 'cube')}{button(root + 'products/index.html', 'Browse aircraft', 'hero-quiet', 'arrow')}</div>
+    </section>
+    <section class="home-field" id="applications" aria-labelledby="field-title">
+      <div class="shell field-stories">
+        <a class="field-story field-story--wide" href="{root}solutions/industrial-inspection/index.html">
+          {photo(root, "hero-landscape")}
+          <div class="field-story-copy"><h2 id="field-title">See more of the site.</h2><p>Industrial UAV systems for inspection and survey work across demanding terrain.</p><span>Explore industrial inspection {icon("diagonal")}</span></div>
+        </a>
+        <div class="field-stories-pair">
+          <a class="field-story" href="{root}solutions/mapping-surveying/index.html">
+            {photo(root, "survey")}
+            <div class="field-story-copy"><h3>Mapping &amp; surveying</h3><p>Aerial data for terrain models and project sites.</p><span>Explore mapping {icon("diagonal")}</span></div>
+          </a>
+          <a class="field-story" href="{root}solutions/agriculture-forestry/index.html">
+            {photo(root, "agriculture")}
+            <div class="field-story-copy"><h3>Agricultural operations</h3><p>Aircraft for crop protection and field assessment.</p><span>Explore agriculture {icon("diagonal")}</span></div>
+          </a>
         </div>
+        <div class="field-all">{text_link(root + 'solutions/index.html', 'All industry solutions')}</div>
       </div>
     </section>
-    <div class="family-bar" aria-label="Aircraft families"><div class="shell family-bar-inner">
-      {''.join(text_link(root + 'products/index.html?family=' + key, label, 'diagonal') for key, (label, _) in FAMILIES.items())}
-    </div></div>
+    {viewer(root, short=True)}
     <section class="section shell home-products" id="aircraft">
-      <div class="section-head"><div><h2>Explore the fleet.</h2><p>Compare aircraft by airframe, payload and flight profile.</p></div>{text_link(root + 'products/index.html', 'View all aircraft')}</div>
+      <div class="section-head"><div><h2>UAVIVO aircraft</h2><p>Compare airframes, payloads and flight profiles.</p></div>{text_link(root + 'products/index.html', 'View all aircraft')}</div>
+      <div class="family-bar" aria-label="Aircraft families">
+        {''.join(text_link(root + 'products/index.html?family=' + key, label, 'diagonal') for key, (label, _) in FAMILIES.items())}
+      </div>
       <div class="product-grid">{featured}</div>
     </section>
-    {viewer(root, short=True)}
-    <section class="section shell">
-      <div class="section-head"><div><h2>In the field.</h2><p>Explore UAVIVO systems by application.</p></div>{text_link(root + 'solutions/index.html', 'All industry solutions')}</div>
-      <div class="solution-grid">{solutions}</div>
+    <section class="home-demo" id="demo" aria-labelledby="demo-title">
+      <div class="shell demo-grid">
+        <div class="demo-copy">
+          <h2 id="demo-title">Request a demo</h2>
+          <p>Tell us which aircraft and application you want to see. UAVIVO can discuss aircraft configurations, training and support with your team.</p>
+          {text_link(root + 'support/index.html', 'Service & support')}
+          <div class="demo-media">{photo(root, "inspection", "Industrial inspection site")}</div>
+        </div>
+        {inquiry_form("Aircraft demonstration")}
+      </div>
     </section>
-    <section class="support-band"><div class="shell support-band-inner">
-      <div><h2>Resources for your next deployment.</h2><p>Find product sheets, answers on integration and information about technical support.</p></div>
-      {text_link(root + 'support/index.html', 'Visit support')}
-    </div></section>
-    {cta(root)}'''
+    <section class="section shell home-company" aria-label="About and insights">
+      <div class="company-summary"><h2>About UAVIVO</h2><p>Aircraft and configuration support for inspection, surveying and agricultural operations.</p>{text_link(root + 'about/index.html', 'About the company')}</div>
+      <a class="insight-teaser" href="{root}{ARTICLE}">
+        {photo(root, "insights")}
+        <div><h3>Consumer vs. enterprise drones</h3><p>UAVIVO buying guide</p></div>{icon("diagonal")}
+      </a>
+    </section>'''
 
 
-def intro(root, trail, title, description, actions=""):
+def intro(root, trail, title, description, actions="", image=None):
+    media = photo(root, image, attrs='fetchpriority="high"') if image else ""
+    theme = " inner-hero--media" if image else ""
     return f'''
-    <section class="inner-hero"><div class="shell">
+    <section class="inner-hero{theme}">{media}<div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{root}index.html">Home</a><span aria-hidden="true">/</span><span>{trail}</span></nav>
       <h1>{escape(title)}</h1><p>{escape(description)}</p>{f'<div class="actions">{actions}</div>' if actions else ''}
     </div></section>'''
@@ -305,7 +363,7 @@ def product_detail(root, row):
 
 def solutions_page(root):
     return f'''
-    {intro(root, "Solutions", "Industry solutions.", "Start with the job you need to do. Explore platforms and sensors for civil operations.")}
+    {intro(root, "Solutions", "Industry solutions.", "Start with the job you need to do. Explore platforms and sensors for civil operations.", image="hero-landscape")}
     <section class="section shell"><div class="solution-grid solution-grid--full">{''.join(solution_card(root, key) for key in SOLUTIONS)}</div></section>
     {cta(root)}'''
 
@@ -334,10 +392,10 @@ def studio(root):
 
 def about(root):
     return f'''
-    {intro(root, "About", "About UAVIVO.", "UAVIVO provides aerial systems and configuration support for commercial operations.")}
+    {intro(root, "About", "About UAVIVO.", "UAVIVO provides aerial systems and configuration support for commercial operations.", image="forest")}
     <section class="section shell split-layout">
-      <div><h2>From application<br> to deployment.</h2></div>
-      <div><p>UAVIVO connects industrial, agricultural and survey teams with UAV platforms suited to their operating environment and equipment needs.</p><p>The product catalog lists Jiejie Gao (Zhangjiagang) Technology Co., Ltd. as the manufacturer. UAVIVO lists office contacts in Guangzhou, Shanghai, Yiwu and Chengdu.</p>
+      <figure class="about-media">{photo(root, "inspection", "Industrial facilities and surrounding terrain")}</figure>
+      <div><h2>From application to deployment</h2><p>UAVIVO connects industrial, agricultural and survey teams with UAV platforms suited to their operating environment and equipment needs.</p><p>The product catalog lists Jiejie Gao (Zhangjiagang) Technology Co., Ltd. as the manufacturer. UAVIVO lists office contacts in Guangzhou, Shanghai, Yiwu and Chengdu.</p>
       {text_link(root + "contact/index.html", "Contact UAVIVO")}</div>
     </section>
     <section class="section section--pale" id="services"><div class="shell"><div class="section-head"><h2>Service & training.</h2><p>Support listed in the UAV Product Catalog, page 49.</p></div>
@@ -351,7 +409,7 @@ def support(root):
     faqs = ''.join(f'<details><summary>{escape(question)}{icon("plus")}</summary><p>{escape(answer)}</p></details>' for question, answer in FAQS)
     return f'''
     {intro(root, "Support", "Support & resources.", "Find answers, download product specifications or ask for help with your configuration.",
-           button('#downloads', 'Download center', 'primary', 'download') + button(root + 'contact/index.html', 'Contact support', 'line'))}
+           button('#downloads', 'Download center', 'primary', 'download') + button(root + 'contact/index.html', 'Contact support', 'line'), image='inspection')}
     <section class="section shell split-layout" id="faq"><div><h2>Common questions.</h2></div><div class="faq">{faqs}</div></section>
     <section class="section section--pale" id="downloads"><div class="shell split-layout">
       <div><h2>Download center.</h2></div>
@@ -362,23 +420,28 @@ def support(root):
     '''
 
 
-def contact(root):
+def inquiry_form(subject=""):
     return f'''
-    {intro(root, "Contact", "Talk to UAVIVO.", "Tell us where you operate, what you need to carry and when you plan to deploy.")}
-    <section class="section shell contact-layout">
-      <div class="contact-details"><h2>Sales & support.</h2><a href="mailto:sales@uavivo.com">sales@uavivo.com</a><a href="tel:+8613915719006">+86 139 1571 9006</a><p>Guangzhou, Shanghai, Yiwu and Chengdu offices, China.</p></div>
       <form class="inquiry" id="inquiry-form">
         <div class="field"><label for="name">Name <span>(required)</span></label><input id="name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="email">Work email <span>(required)</span></label><input id="email" type="email" name="email" required autocomplete="email"></div>
         <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
         <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
-        <div class="field wide"><label for="model">Aircraft model or subject</label><input id="model" name="model"></div>
+        <div class="field wide"><label for="model">Aircraft model or subject</label><input id="model" name="model" value="{escape(subject, quote=True)}"></div>
         <div class="field wide"><label for="message">What can we help with? <span>(required)</span></label><textarea id="message" name="message" required rows="5"></textarea></div>
         <div class="form-actions wide"><button class="button button--primary" type="submit">Prepare inquiry {icon("arrow")}</button><p>Your email app sends the message after you review it.</p></div>
         <div class="draft wide" id="inquiry-draft" hidden><h3>Review your inquiry</h3><pre id="draft-text"></pre><div class="actions">
           <a id="mail-draft" class="button button--primary" href="mailto:sales@uavivo.com">Open email app</a><button type="button" class="button button--line" id="copy-draft">Copy message</button>
         </div><p id="draft-status" role="status"></p></div>
-      </form>
+      </form>'''
+
+
+def contact(root):
+    return f'''
+    {intro(root, "Contact", "Talk to UAVIVO.", "Tell us where you operate, what you need to carry and when you plan to deploy.", image="energy")}
+    <section class="section shell contact-layout">
+      <div class="contact-details"><h2>Sales & support.</h2><a href="mailto:sales@uavivo.com">sales@uavivo.com</a><a href="tel:+8613915719006">+86 139 1571 9006</a><p>Guangzhou, Shanghai, Yiwu and Chengdu offices, China.</p></div>
+      {inquiry_form()}
     </section>'''
 
 
@@ -427,8 +490,8 @@ def generate():
         ("support/index.html", "Support & downloads", "Read UAVIVO FAQs and download civil aircraft specification summaries.", "support", support, False),
         ("about/index.html", "About UAVIVO", "Learn about UAVIVO and the support it provides commercial drone teams.", "about", about, False),
         ("contact/index.html", "Contact UAVIVO", "Prepare a UAVIVO quote request or support inquiry.", "contact", contact, False),
-        ("insights/index.html", "Insights", "UAVIVO buyer and deployment guidance.", "support", insights, False),
-        (ARTICLE, "Consumer vs. enterprise drones", "Compare consumer and enterprise drones for commercial work.", "support", article, False),
+        ("insights/index.html", "Insights", "UAVIVO buyer and deployment guidance.", "insights", insights, False),
+        (ARTICLE, "Consumer vs. enterprise drones", "Compare consumer and enterprise drones for commercial work.", "insights", article, False),
         ("privacy/index.html", "Privacy", "Privacy information for this UAVIVO prototype.", "", privacy, False),
         ("terms/index.html", "Terms", "Terms for this UAVIVO prototype.", "", terms, False),
     ]

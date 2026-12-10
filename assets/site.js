@@ -2,7 +2,18 @@ const root = document.body.dataset.root;
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-nav");
 
+const expanders = [...navigation.querySelectorAll(".nav-expander")];
+let activeExpander;
+
+function closeDropdown() {
+  if (!activeExpander) return;
+  activeExpander.setAttribute("aria-expanded", "false");
+  document.getElementById(activeExpander.getAttribute("aria-controls")).hidden = true;
+  activeExpander = undefined;
+}
+
 function closeMenu() {
+  closeDropdown();
   navigation.removeAttribute("data-open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open navigation");
@@ -18,8 +29,31 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-label", "Close navigation");
 });
 
+for (const expander of expanders) {
+  expander.addEventListener("click", () => {
+    const willOpen = activeExpander !== expander;
+    closeDropdown();
+    if (!willOpen) return;
+    activeExpander = expander;
+    expander.setAttribute("aria-expanded", "true");
+    document.getElementById(expander.getAttribute("aria-controls")).hidden = false;
+  });
+}
+
+navigation.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !navigation.contains(event.relatedTarget)) closeDropdown();
+});
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".header")) return;
+  closeMenu();
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && navigation.hasAttribute("data-open")) {
+  if (event.key !== "Escape") return;
+  if (activeExpander) {
+    const expander = activeExpander;
+    closeDropdown();
+    expander.focus();
+  } else if (navigation.hasAttribute("data-open")) {
     closeMenu();
     menuToggle.focus();
   }

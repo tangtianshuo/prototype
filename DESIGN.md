@@ -1,7 +1,9 @@
 # UAVIVO prototype design
 
-A field-equipment catalog with a film-led dark green opening, a warm paper catalog surface and one acid-lime action color. Real product cutouts and the interactive concept airframe carry the visual weight. Space Grotesk provides the display face, with a system sans for reading. Technical controls stay compact and in reach of the model.
+The site uses a monochrome product presentation with warm amber controls, a pale sticky header and dark image-led chapters. Space Grotesk carries the product and section titles. Equipment photos, field imagery and the concept model come from UAVIVO's existing assets.
 
-The main paths are mission or model → catalog detail → inquiry, and 3D studio → assembled/exploded view → component. Specs carry catalog page and conditions. The navigation, catalog, solutions and support read consistently across screen widths.
+The homepage goes from the STRATA X1 film through field applications and an interactive airframe to the product catalog, demonstration inquiry and company material. Products and Support each have a submenu. The homepage and contact page share the inquiry draft form.
 
-The homepage opens on a silent STRATA X1 loop. The assembled airframe is visible in the poster and opening frame. The camera then moves into the gimbal and returns to a wide shot for the exploded view. Small screens give the film its own space above the headline. Reduced-motion visitors see the same composed still with a play control.
+Catalog and technical pages use light reading surfaces and an explicit breadcrumb. Company, application, contact and support landing pages open with wide images. The 3D studio uses a dark work surface and amber part selection. Model specifications retain catalog page and test conditions.
+
+The interaction paths are mission or model → catalog detail → inquiry, and concept film → 3D studio → assembled or exploded view → component. The film pauses offscreen. Reduced-motion visitors get a composed still with a manual play control.

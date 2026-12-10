@@ -19,10 +19,20 @@
     <header class="header">
       <div class="shell header-inner">
         <a class="brand" href="../../index.html" aria-label="UAVIVO home"><img src="../../assets/images/uavivo-logo.webp" alt="UAVIVO" width="144" height="44"></a>
-        <nav id="main-nav" aria-label="Main navigation"><a href="../../products/index.html" data-active>Products</a><a href="../../solutions/index.html">Solutions</a><a href="../../studio/index.html">3D Studio</a><a href="../../support/index.html">Support</a><a href="../../about/index.html">About</a><a class="mobile-contact" href="../../contact/index.html">Request a quote</a></nav>
+        <nav id="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a href="../../index.html">Home</a></li><li><a href="../../about/index.html">About UAVIVO</a></li><li class="nav-group">
+              <div class="nav-item"><a href="../../products/index.html" data-active>Products</a>
+                <button class="nav-expander" type="button" aria-expanded="false" aria-controls="nav-products" aria-label="Show products menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              </div>
+              <ul class="nav-dropdown" id="nav-products" hidden><li><a href="../../products/index.html">All aircraft</a></li><li><a href="../../products/index.html?family=quadcopter">Quadcopters</a></li><li><a href="../../products/index.html?family=hexacopter">Hexacopters</a></li><li><a href="../../products/index.html?family=tethered">Tethered UAVs</a></li><li><a href="../../products/index.html?family=compound-wing">Compound-wing VTOL</a></li><li><a href="../../products/index.html?family=agricultural">Agricultural UAVs</a></li><li><a href="../../studio/index.html">3D Studio</a></li></ul>
+            </li><li><a href="../../solutions/index.html">Solutions</a></li><li><a href="../../insights/index.html">Insights</a></li><li class="nav-group">
+              <div class="nav-item"><a href="../../support/index.html">Support</a>
+                <button class="nav-expander" type="button" aria-expanded="false" aria-controls="nav-support" aria-label="Show support menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              </div>
+              <ul class="nav-dropdown" id="nav-support" hidden><li><a href="../../about/index.html#services">Service &amp; training</a></li><li><a href="../../support/index.html#faq">FAQs</a></li><li><a href="../../support/index.html#downloads">Downloads</a></li><li><a href="../../contact/index.html?topic=support">Contact support</a></li></ul>
+            </li><li class="mobile-contact"><a href="../../contact/index.html">Contact us</a></li></ul></nav>
         <div class="header-actions">
+          <a class="button button--nav" href="../../contact/index.html">Contact us</a>
           <button class="icon-button search-toggle" type="button" data-search-open aria-label="Search site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
-          <a class="button button--nav" href="../../contact/index.html">Request a quote</a>
           <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>

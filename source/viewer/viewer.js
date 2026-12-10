@@ -114,7 +114,7 @@ function makeFloor() {
         float pulse = ring(2.9 + (1.-energy)*1.85,dist)*energy*.6;
         float contact = exp(-dot(coord*vec2(.49,.86),coord*vec2(.49,.86)))*.55;
         float lines = (stripes+marks+ticks+pulse)*mask;
-        vec3 rgb = mix(vec3(.014,.024,.041),vec3(.49,.69,.40),lines/(lines+contact+.05));
+        vec3 rgb = mix(vec3(.014,.024,.041),vec3(.72,.53,.27),lines/(lines+contact+.05));
         gl_FragColor = vec4(rgb,visibility*clamp(lines+contact,0.,.72));
         #include <colorspace_fragment>
       }
@@ -131,7 +131,7 @@ function makeAssemblyLines(count) {
   const coordinates = new T.BufferAttribute(new Float32Array(count*6),3);
   coordinates.setUsage(T.DynamicDrawUsage);
   geometry.setAttribute("position",coordinates);
-  const material = new T.LineBasicMaterial({ color:0xb6db82, transparent:true, opacity:0, depthWrite:false });
+  const material = new T.LineBasicMaterial({ color:0xe1b76b, transparent:true, opacity:0, depthWrite:false });
   const lines = new T.LineSegments(geometry,material);
   lines.frustumCulled = false;
   lines.visible = false;
